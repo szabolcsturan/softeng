@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="utf-8">
+    <title>Tankönyvtámogatás</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Tankönyvtámogatás</h1>
+        <p id="idojaras">Időjárás betöltése…</p>
+        <p id="arfolyam">Árfolyam betöltése…</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Tankönyvek</h2>
+            <input id="kereso" placeholder="Keresés (regex is mehet, pl. ^a)" oninput="szures()">
+            <button onclick="megjelenit()">Lista frissítése</button>
+            <ul id="konyvLista"></ul>
+        </section>
+
+        <section>
+            <h2>Diákok</h2>
+            <button onclick="diakLista()">Diákok betöltése</button>
+            <pre id="diakLista"></pre>
+        </section>
+
+        <section>
+            <h2>Egy rekord lekérése</h2>
+            <input id="konyvId" type="number" placeholder="Tankönyv ID">
+            <button onclick="egyKonyv()">Tankönyv</button>
+            <input id="diakId" type="number" placeholder="Diák ID">
+            <button onclick="egyDiak()">Diák</button>
+            <div id="diakKartya"></div>
+            <pre id="egyAdat"></pre>
+        </section>
+
+        <section>
+            <h2>Módosítás</h2>
+            <p>
+                Tankönyv:
+                <input id="mKonyvId" type="number" placeholder="ID">
+                <input id="mCim" placeholder="Új cím">
+                <input id="mAr" type="number" placeholder="Új ár">
+                <button onclick="konyvModosit()">Mentés</button>
+            </p>
+            <p>
+                Diák:
+                <input id="mDiakId" type="number" placeholder="ID">
+                <input id="mNev" placeholder="Új név">
+                <input id="mNeptun" placeholder="Neptun (6 kar.)" maxlength="6">
+                <button onclick="diakModosit()">Mentés</button>
+            </p>
+        </section>
+
+        <section>
+            <h2>Rendelések</h2>
+            <p>
+                Új:
+                <input id="uDiak" type="number" placeholder="Diák ID">
+                <input id="uKonyv" type="number" placeholder="Tankönyv ID">
+                <button onclick="ujRendeles()">Hozzáadás</button>
+            </p>
+            <p>
+                Törlés:
+                <input id="tRendeles" type="number" placeholder="Rendelés ID">
+                <button onclick="rendelesTorles()">Törlés</button>
+            </p>
+        </section>
+
+        <p id="uzenet"></p>
+    </main>
+
+    <script src="hozott.js"></script>
+    <script src="vizsga.js"></script>
+</body>
+</html>
